@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== الخطوة 1: الألوان، نفس أسماء وقيم الـ color styles في Framer ===== */
+@theme static {
+  --color-paper: #f3f6f5;
+  --color-white: #ffffff;
+  --color-ink: #10262b;
+  --color-muted: #4c6166;
+  --color-line: #cbd7d6;
+  --color-petrol: #0e3b43;
+  --color-petrol-deep: #092a30;
+  --color-petrol-tint: #dde8e7;
+  --color-petrol-line: #2c5961;
+  --color-coral: #f0a08a;
+  --color-clay: #a9452b;
+  --color-mist: #b9d0d0;
+
+  /* منحنيات الحركة: الأول عادي، والتاني والتالت spring محسوبين من motion */
+  --ease-soft: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-menu: linear(0, 0.142, 0.38, 0.588, 0.74, 0.841, 0.905, 0.944, 0.968, 0.982, 0.99, 0.994, 0.997, 0.998, 1);
+  --ease-button: linear(0, 0.128, 0.36, 0.577, 0.741, 0.853, 0.922, 0.962, 0.984, 0.995, 1, 1.001, 1.002, 1.001, 1);
 }
 
+/* ===== الخطوة 2: الخطوط وحركة الخلفيات ===== */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-schibsted);
+  --font-arabic: var(--font-alexandria);
+
+  --animate-trace: trace 56s linear infinite;
+  @keyframes trace {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  --animate-sweep: sweep 7s linear infinite;
+  @keyframes sweep {
+    0% {
+      transform: rotate(38deg);
+      opacity: 0;
+    }
+    8%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      transform: rotate(-38deg);
+      opacity: 0;
+    }
+  }
+  --animate-map-ring: map-ring 2.8s ease-out 2.4s infinite;
+  @keyframes map-ring {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(4.2);
+      opacity: 0;
+    }
+  }
+  --animate-hall-row: hall-row 5s ease-in-out var(--row-delay, 0s) infinite;
+  @keyframes hall-row {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  --animate-month-day: month-day 24.8s ease-in-out var(--day-delay, 0s) infinite;
+  @keyframes month-day {
+    0%,
+    9%,
+    100% {
+      opacity: 0;
+    }
+    3% {
+      opacity: 1;
+    }
+  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===== الخطوة 3: الـ text styles، نفس أسمائها في Framer ===== */
+@utility type-name {
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  @variant min-[810px] {
+    font-size: 64px;
+  }
+  @variant min-[1200px] {
+    font-size: 92px;
+  }
+}
+
+@utility type-heading {
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  @variant min-[810px] {
+    font-size: 42px;
+  }
+  @variant min-[1200px] {
+    font-size: 52px;
+  }
+}
+
+@utility type-lead {
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.018em;
+  @variant min-[810px] {
+    font-size: 25px;
+  }
+  @variant min-[1200px] {
+    font-size: 30px;
+  }
+}
+
+@utility type-item-title {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  @variant min-[810px] {
+    font-size: 22px;
+  }
+  @variant min-[1200px] {
+    font-size: 24px;
+  }
+}
+
+@utility type-body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  @variant min-[810px] {
+    font-size: 17px;
+  }
+}
+
+@utility type-small {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+@utility type-label {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@utility type-year {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 30px;
+  font-feature-settings: "tnum" on;
+}
+
+@utility type-note {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@utility type-degree-year {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-feature-settings: "tnum" on;
+  @variant min-[810px] {
+    font-size: 36px;
+  }
+  @variant min-[1200px] {
+    font-size: 40px;
+  }
+}
+
+/* خط رفيع فوق العنصر من غير ما ياخد مساحة، زي الـ border في Framer */
+@utility line-top {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background-color: var(--line-top-color, var(--color-line));
+    pointer-events: none;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
 }
